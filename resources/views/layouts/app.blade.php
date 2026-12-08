@@ -8,6 +8,20 @@
         : (str_contains($rawTitle, 'CASN') ? $rawTitle : $rawTitle . ' - CASN');
     $resolvedDescription = trim($__env->yieldContent('description', $pageDescription ?? $defaultDescription));
     $resolvedKeywords = trim($__env->yieldContent('keywords', $pageKeywords ?? $defaultKeywords));
+    $organization = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'Centrum Analiz Służby Niepodległej (CASN)',
+        'url' => url('/'),
+        'logo' => asset('images/logo.jpg'),
+        'description' => $defaultDescription,
+        'sameAs' => [url('/')],
+        'contactPoint' => [
+            '@type' => 'ContactPoint',
+            'contactType' => 'customer service',
+            'email' => 'kontakt@casn.pl',
+        ],
+    ];
 @endphp
 
 <!DOCTYPE html>
@@ -70,24 +84,7 @@
     </style>
 
     <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Centrum Analiz Służby Niepodległej (CASN)",
-        "url": "{{ url('/') }}",
-        "logo": "{{ asset('images/logo.jpg') }}",
-        "description": "Centrum Analiz Służby Niepodległej publikuje teksty i analizy dotyczące bezpieczeństwa, gospodarki oraz polityki międzynarodowej.",
-        "sameAs": [
-            "{{ url('/') }}"
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "kontakt@casn.pl"
-        }
-    }
-    </script>
+    <script type="application/ld+json">@json($organization)</script>
 </head>
 <body>
     @include('partials.header')

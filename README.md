@@ -1,13 +1,13 @@
 # CASN
 
-This repository preserves the Laravel 11 predecessor of the [current CASN site](https://github.com/przemekp95/casnnext). It publishes static editorial content, author pages, and supporting informational pages. The project does not use a database for core content delivery: Blade views remain the source of truth for article bodies, while author and article metadata live in a central content registry.
+This repository preserves the Laravel predecessor of the [current CASN site](https://github.com/przemekp95/casnnext). It publishes static editorial content, author pages, and supporting informational pages. The project does not use a database for core content delivery: Blade views remain the source of truth for article bodies, while author and article metadata live in a central content registry.
 
 ## Stack
 
 - PHP 8.3
 - Composer
 - Node.js 22 and npm
-- Laravel 11
+- Laravel 12 (the original application used Laravel 11)
 - Vite 7
 
 ## Local Setup

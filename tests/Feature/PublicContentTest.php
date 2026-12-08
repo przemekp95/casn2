@@ -23,6 +23,17 @@ class PublicContentTest extends TestCase
         }
     }
 
+    public function test_home_page_emits_valid_organization_metadata(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $xpath = $this->htmlXPath($response->getContent());
+        $metadata = json_decode($this->xpathText($xpath, 'string(//script[@type="application/ld+json"])'), true, flags: JSON_THROW_ON_ERROR);
+
+        $this->assertSame('https://schema.org', $metadata['@context']);
+        $this->assertSame('Organization', $metadata['@type']);
+        $this->assertSame(url('/'), $metadata['url']);
+    }
+
     public function test_retired_template_urls_redirect_to_published_content(): void
     {
         $this->get('/team-details')->assertStatus(301)->assertRedirect('/autorzy');
