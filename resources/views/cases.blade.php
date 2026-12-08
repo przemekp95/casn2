@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Home - Kevix Template')
+@section('title', 'Zbiory')
 
 @section('content')
 

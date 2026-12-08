@@ -8,15 +8,16 @@ $authorService = app(AuthorService::class);
 $staticPages = [
     '/' => 'index',
     '/kontakt' => 'contact-us',
-    '/team-details' => 'team-details',
     '/zbiory' => 'cases',
-    '/blog-details' => 'blog-details',
-    '/blog-list' => 'blog-list',
 ];
 
 foreach ($staticPages as $path => $view) {
     Route::view($path, $view);
 }
+
+Route::permanentRedirect('/team-details', '/autorzy');
+Route::permanentRedirect('/blog-list', '/zbiory');
+Route::permanentRedirect('/blog-details', '/zbiory');
 
 Route::get('/autorzy', function () use ($authorService) {
     return view('team', ['authors' => $authorService->getAllAuthors()]);

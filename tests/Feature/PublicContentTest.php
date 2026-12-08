@@ -14,16 +14,43 @@ class PublicContentTest extends TestCase
         '/kontakt',
         '/autorzy',
         '/zbiory',
-        '/blog-list',
-        '/blog-details',
-        '/team-details',
     ];
 
     public function test_core_public_pages_return_successful_responses(): void
     {
         foreach (self::STATIC_PAGES as $path) {
-            $this->get($path)->assertOk();
+            $this->get($path)->assertOk()->assertDontSee('Home - Kevix Template');
         }
+    }
+
+    public function test_home_page_emits_valid_organization_metadata(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $xpath = $this->htmlXPath($response->getContent());
+        $metadata = json_decode($this->xpathText($xpath, 'string(//script[@type="application/ld+json"])'), true, flags: JSON_THROW_ON_ERROR);
+
+        $this->assertSame('https://schema.org', $metadata['@context']);
+        $this->assertSame('Organization', $metadata['@type']);
+        $this->assertSame(url('/'), $metadata['url']);
+    }
+
+    public function test_retired_template_urls_redirect_to_published_content(): void
+    {
+        $this->get('/team-details')->assertStatus(301)->assertRedirect('/autorzy');
+        $this->get('/blog-list')->assertStatus(301)->assertRedirect('/zbiory');
+        $this->get('/blog-details')->assertStatus(301)->assertRedirect('/zbiory');
+    }
+
+    public function test_contact_page_has_no_standalone_mail_handler(): void
+    {
+        $this->get('/kontakt')->assertOk()->assertDontSee('php/contact.php');
+        $this->assertFileDoesNotExist(public_path('php/contact.php'));
+    }
+
+    public function test_public_storage_uses_the_portable_laravel_link(): void
+    {
+        $this->assertSame(config('app.url').'/storage', config('filesystems.disks.public.url'));
+        $this->assertSame(storage_path('app/public'), config('filesystems.links')[public_path('storage')]);
     }
 
     public function test_known_author_page_returns_successful_response(): void
@@ -138,7 +165,7 @@ class PublicContentTest extends TestCase
         }
     }
 
-    public function test_sitemap_contains_all_registered_urls(): void
+    public function test_sitemap_contains_only_canonical_registered_urls(): void
     {
         $response = $this->get('/sitemap.xml');
 
@@ -163,9 +190,7 @@ class PublicContentTest extends TestCase
             }
         }
 
-        foreach ($expected as $url) {
-            $this->assertContains($url, $locations);
-        }
+        $this->assertEqualsCanonicalizing($expected, $locations);
     }
 
     private function htmlXPath(string $html): DOMXPath

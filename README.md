@@ -1,13 +1,13 @@
 # CASN
 
-Centrum Analiz Służby Niepodległej (CASN) is a Laravel 11 site for publishing static editorial content, author pages, and supporting informational pages. The project does not use a database for core content delivery: Blade views remain the source of truth for article bodies, while author and article metadata live in a central content registry.
+This repository preserves the Laravel predecessor of the [current CASN site](https://github.com/przemekp95/casnnext). It publishes static editorial content, author pages, and supporting informational pages. The project does not use a database for core content delivery: Blade views remain the source of truth for article bodies, while author and article metadata live in a central content registry.
 
 ## Stack
 
 - PHP 8.3
 - Composer
 - Node.js 22 and npm
-- Laravel 11
+- Laravel 12 (the original application used Laravel 11)
 - Vite 7
 
 ## Local Setup
@@ -37,10 +37,15 @@ The application is primarily static, so no database setup is required for normal
 
 ## Webroot
 
-The canonical Laravel webroot is [`public`](public). The repository root keeps a
-small compatibility layer for shared-hosting setups that cannot point the
-document root directly at `public`, but static assets should live only under
-`public/`.
+Set the web server document root to [`public/`](public). For Apache, point
+`DocumentRoot` at that directory and enable the standard Laravel rewrite rules.
+Use a hosting configuration that exposes `public/` alone. The root `.htaccess`
+blocks requests if an Apache virtual host uses the repository root and honors
+`.htaccess` there.
+
+The collections page links to legacy issue PDFs under `/storage`. Where a copy
+of those public files is available, place them in `storage/app/public` and run
+`php artisan storage:link`. The PDFs and generated link are deployment files.
 
 ## Content Model
 
@@ -66,7 +71,7 @@ Routes are defined in [`routes/web.php`](routes/web.php).
 - author pages are resolved through `AuthorService`
 - the wildcard author route is intentionally registered last
 
-All public URLs should be preserved when making content changes.
+Keep published article and author URLs stable. The retired template URLs `/team-details`, `/blog-list`, and `/blog-details` redirect to `/autorzy` or `/zbiory`. The sitemap lists the destination pages.
 
 ## How To Add Content
 
@@ -90,24 +95,14 @@ All public URLs should be preserved when making content changes.
 
 ## Validation Before Push
 
-Run the same checks locally that CI runs on GitHub Actions:
+Run the same verification as GitHub Actions after installing dependencies.
 
 ```bash
-vendor/bin/pint --test
-php artisan route:list --except-vendor
-vendor/bin/phpunit
-composer analyse
-npm run build
-composer audit --locked
-npm audit
+./.codex/verify
 ```
 
-For a single maintainer command, you can also run:
-
-```bash
-composer lint
-composer qa
-```
+This runs `composer qa` with a test application key. It checks PHP formatting,
+routes, PHPUnit, PHPStan, the Vite build, and the locked dependencies.
 
 ## CI
 
