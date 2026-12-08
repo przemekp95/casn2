@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Home - Kevix Template')
+@section('title', 'Strona główna')
 
 @section('content')
     <!-- HOME START -->

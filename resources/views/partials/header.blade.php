@@ -52,12 +52,6 @@
                         <a href="#">Analizy</a>
                         <span class="menu-arrow"></span>
                         <ul class="submenu">
-                        <!--<li>
-                                <a href="{{ url('/blog-list') }}">Wszystkie analizy</a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/blog-details') }}">Poszczególna analiza</a>
-                            </li> -->
                             <li class="has-submenu">
                                 <a href="#">2022</a>
                                 <span class="menu-arrow"></span>

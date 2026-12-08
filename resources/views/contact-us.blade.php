@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Home - Kevix Template')
+@section('title', 'Kontakt')
 
 @section('content')
 
@@ -72,46 +72,6 @@
                         <p class="text-muted">ul. Konduktorska 3/2, Warszawa</p>
                     </div>
                 </div>
-<!--
-                <div class="col-md-6 offset-md-1">
-                    <div class="custom-form">
-                        <div id="message"></div>
-                        <form method="post" action="php/contact.php" name="contact-form" id="contact-form">
-                            <div class="row">
-                                <div class="col-lg-6">
-                                    <div class="form-group app-label">
-                                        <label for="name">Imię i nazwisko</label>
-                                        <input name="name" id="name" type="text" class="form-control" placeholder="Imię i nazwisko">
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="form-group app-label">
-                                        <label for="email">Email</label>
-                                        <input name="email" id="email" type="email" class="form-control" placeholder="Email">
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group app-label">
-                                        <label for="subject">Temat</label>
-                                        <input type="text" class="form-control" id="subject" placeholder="Temat" />
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="form-group app-label">
-                                        <label for="comments">Wiadomość</label>
-                                        <textarea name="comments" id="comments" rows="3" class="form-control" placeholder="Wiadomość"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <input type="submit" id="submit" name="send" class="submitBnt btn btn-custom" value="Prześlij">
-                                    <div id="simple-msg"></div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div> -->
             </div>
         </div>
     </section>
